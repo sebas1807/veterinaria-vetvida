@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VetVida — Clínica Veterinaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f7f4;
+    --dark: #0d2b22;
+    --green: #1a6b4a;
+    --green-light: #2d9b6e;
+    --mint: #d4ede3;
+    --accent: #f0a500;
+    --text: #1c3a2e;
+    --gray: #6b8c7d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 18px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(240,247,244,0.93); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(26,107,74,0.1);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 36px; height: 36px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .logo-text { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; color: var(--green); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { color: var(--text); text-decoration: none; font-size: 13px; opacity: 0.7; transition: opacity .3s, color .3s; }
+  .nav-links a:hover { opacity: 1; color: var(--green); }
+  .nav-emergency {
+    background: var(--accent); color: white;
+    padding: 10px 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    text-decoration: none; border-radius: 4px; transition: background .3s;
+  }
+  .nav-emergency:hover { background: #d49000; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; padding-top: 80px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: linear-gradient(135deg, #f0f7f4 0%, #e0f2ea 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; right: -80px; bottom: -80px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: rgba(26,107,74,0.06);
+  }
+  .hero-left { padding: 80px 60px; display: flex; flex-direction: column; justify-content: center; }
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; border: 1px solid rgba(26,107,74,0.2);
+    padding: 8px 18px; border-radius: 100px; margin-bottom: 32px;
+    font-size: 12px; color: var(--green); font-weight: 500;
+  }
+  .hero-pill::before { content: '●'; font-size: 8px; color: var(--green-light); }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 5.5vw, 72px);
+    font-weight: 700; line-height: 1.05; color: var(--dark); margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--green); font-style: italic; }
+  .hero-desc { font-size: 16px; line-height: 1.8; color: var(--gray); max-width: 440px; margin-bottom: 44px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-green {
+    background: var(--green); color: white;
+    padding: 15px 32px; font-size: 14px; font-weight: 500;
+    text-decoration: none; border-radius: 4px; transition: background .3s, transform .2s;
+  }
+  .btn-green:hover { background: var(--green-light); transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1.5px solid var(--green); color: var(--green);
+    padding: 15px 32px; font-size: 14px; font-weight: 500;
+    text-decoration: none; border-radius: 4px; transition: all .3s;
+  }
+  .btn-ghost:hover { background: var(--green); color: white; transform: translateY(-2px); }
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px; position: relative;
+  }
+  .hero-card {
+    background: white; border-radius: 20px;
+    padding: 40px; max-width: 340px; width: 100%;
+    box-shadow: 0 20px 60px rgba(26,107,74,0.12);
+    position: relative; z-index: 1;
+  }
+  .hero-card-emoji { font-size: 64px; text-align: center; display: block; margin-bottom: 20px; }
+  .hero-card h3 { font-family: 'Fraunces', serif; font-size: 22px; color: var(--dark); margin-bottom: 8px; text-align: center; }
+  .hero-card p { font-size: 13px; color: var(--gray); text-align: center; line-height: 1.7; margin-bottom: 24px; }
+  .hero-card-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .badge {
+    background: var(--mint); color: var(--green);
+    padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;
+  }
+  .badge.accent { background: #fff3cc; color: #a07000; }
+  .floating-card {
+    position: absolute; background: white; border-radius: 12px;
+    padding: 14px 18px; box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px;
+  }
+  .floating-card.top { top: 15%; right: 8%; color: var(--green); }
+  .floating-card.bottom { bottom: 20%; left: 5%; color: var(--accent); }
+
+  /* SERVICES */
+  .services { padding: 100px 60px; }
+  .section-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--green); margin-bottom: 12px; font-weight: 600; }
+  .section-title { font-family: 'Fraunces', serif; font-size: clamp(36px, 4vw, 52px); color: var(--dark); margin-bottom: 56px; line-height: 1.1; }
+  .section-title em { color: var(--green); font-style: italic; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service-card {
+    background: white; border-radius: 16px; padding: 36px 28px;
+    border: 1px solid rgba(26,107,74,0.08);
+    transition: transform .3s, box-shadow .3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,107,74,0.1); }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--green); transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { font-size: 40px; margin-bottom: 20px; display: block; }
+  .service-name { font-family: 'Fraunces', serif; font-size: 20px; color: var(--dark); margin-bottom: 10px; }
+  .service-desc { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+  /* PETS */
+  .pets { padding: 80px 60px; background: var(--dark); color: white; }
+  .pets-inner { display: flex; justify-content: space-between; align-items: center; gap: 60px; }
+  .pets-left { max-width: 500px; }
+  .pets-left .section-label { color: var(--mint); }
+  .pets-left .section-title { color: white; }
+  .pets-left .section-title em { color: #6ee7b7; }
+  .pets-left p { color: rgba(255,255,255,0.6); font-size: 15px; line-height: 1.8; }
+  .pets-animals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .animal-card {
+    background: rgba(255,255,255,0.06); border-radius: 12px;
+    padding: 24px 16px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: background .3s;
+  }
+  .animal-card:hover { background: rgba(255,255,255,0.1); }
+  .animal-emoji { font-size: 36px; display: block; margin-bottom: 8px; }
+  .animal-name { font-size: 13px; color: rgba(255,255,255,0.7); }
+
+  /* TEAM */
+  .team { padding: 100px 60px; background: white; }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .vet-card {
+    border: 1px solid rgba(26,107,74,0.1); border-radius: 16px; overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .vet-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(26,107,74,0.1); }
+  .vet-avatar {
+    background: var(--mint); height: 180px;
+    display: flex; align-items: center; justify-content: center; font-size: 72px;
+  }
+  .vet-info { padding: 24px; }
+  .vet-name { font-family: 'Fraunces', serif; font-size: 20px; color: var(--dark); margin-bottom: 4px; }
+  .vet-specialty { font-size: 12px; color: var(--green); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  .vet-bio { font-size: 13px; color: var(--gray); line-height: 1.7; }
+
+  /* CTA */
+  .cta {
+    margin: 60px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--green) 0%, #0d4a35 100%);
+    padding: 80px; color: white;
+    display: flex; justify-content: space-between; align-items: center; gap: 40px;
+  }
+  .cta h2 { font-family: 'Fraunces', serif; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
+  .cta h2 em { font-style: italic; color: #6ee7b7; }
+  .cta p { opacity: 0.7; font-size: 15px; margin-top: 12px; }
+  .cta-buttons { display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
+  .btn-white {
+    background: white; color: var(--green);
+    padding: 16px 36px; font-size: 14px; font-weight: 600;
+    text-decoration: none; border-radius: 4px; white-space: nowrap;
+    transition: transform .2s; text-align: center;
+  }
+  .btn-white:hover { transform: translateY(-2px); }
+  .btn-emergency {
+    background: var(--accent); color: white;
+    padding: 16px 36px; font-size: 14px; font-weight: 600;
+    text-decoration: none; border-radius: 4px; white-space: nowrap;
+    transition: transform .2s; text-align: center;
+  }
+  .btn-emergency:hover { transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 60px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 40px; }
+  .footer-brand .logo-text { font-size: 24px; color: white; display: block; margin-bottom: 12px; }
+  .footer-brand p { font-size: 13px; line-height: 1.9; }
+  .footer-col h4 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #6ee7b7; margin-bottom: 16px; }
+  .footer-col p { font-size: 13px; line-height: 2; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; font-size: 12px; opacity: 0.4; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 60px 24px; }
+    .hero-right { padding: 24px; }
+    .floating-card { display: none; }
+    .services { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .pets { padding: 60px 24px; }
+    .pets-inner { flex-direction: column; }
+    .team { padding: 80px 24px; }
+    .team-grid { grid-template-columns: 1fr; }
+    .cta { margin: 24px; padding: 48px 24px; flex-direction: column; }
+    footer { padding: 40px 24px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🐾</div>
+    <span class="logo-text">VetVida</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="tel:+573001234567" class="nav-emergency">🚨 Urgencias 24h</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-pill">Atención 24 horas · Urgencias</div>
+    <h1>Tu mascota<br><em>merece</em> lo mejor</h1>
+    <p class="hero-desc">Clínica veterinaria integral en Barranquilla. Medicina, cirugía, estética y amor para tus animales desde 2015.</p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-green">Pedir cita</a>
+      <a href="#servicios" class="btn-ghost">Ver servicios</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="floating-card top">✅ Cita confirmada para hoy</div>
+    <div class="hero-card">
+      <span class="hero-card-emoji">🐶</span>
+      <h3>Próxima cita disponible</h3>
+      <p>Hoy mismo · Tarde · Barranquilla</p>
+      <div class="hero-card-badges">
+        <span class="badge">Consulta general</span>
+        <span class="badge">Vacunación</span>
+        <span class="badge accent">Urgencias 24h</span>
+        <span class="badge">Cirugía</span>
+      </div>
+    </div>
+    <div class="floating-card bottom">⭐ 4.9 · 380 reseñas</div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="section-label">Lo que hacemos</div>
+  <h2 class="section-title">Servicios <em>completos</em><br>para tu mascota</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🩺</span>
+      <div class="service-name">Consulta General</div>
+      <div class="service-desc">Diagnóstico, revisión y plan de salud personalizado para tu mascota con veterinarios especializados.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💉</span>
+      <div class="service-name">Vacunación</div>
+      <div class="service-desc">Plan de vacunas completo y actualizado según la edad y especie de tu animal.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔬</span>
+      <div class="service-name">Laboratorio Clínico</div>
+      <div class="service-desc">Análisis de sangre, orina, heces y más. Resultados en horas con equipos modernos.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏥</span>
+      <div class="service-name">Cirugía</div>
+      <div class="service-desc">Cirugías de tejidos blandos, ortopédicas y de emergencia con anestesia monitoreada.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🛁</span>
+      <div class="service-name">Peluquería & Spa</div>
+      <div class="service-desc">Baño, corte, secado y arreglo de uñas. Tu mascota sale impecable y feliz.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🚨</span>
+      <div class="service-name">Urgencias 24h</div>
+      <div class="service-desc">Atención de emergencias las 24 horas del día, los 365 días del año. Siempre estamos.</div>
+    </div>
+  </div>
+</section>
+
+<section class="pets">
+  <div class="pets-inner">
+    <div class="pets-left">
+      <div class="section-label">Atendemos a todos</div>
+      <h2 class="section-title">Amamos a <em>toda</em><br>clase de animales</h2>
+      <p>No importa si tienes perro, gato, conejo, ave o reptil — en VetVida todos los animales son bienvenidos y reciben el mismo cuidado experto.</p>
+    </div>
+    <div class="pets-animals">
+      <div class="animal-card"><span class="animal-emoji">🐶</span><span class="animal-name">Perros</span></div>
+      <div class="animal-card"><span class="animal-emoji">🐱</span><span class="animal-name">Gatos</span></div>
+      <div class="animal-card"><span class="animal-emoji">🐰</span><span class="animal-name">Conejos</span></div>
+      <div class="animal-card"><span class="animal-emoji">🐦</span><span class="animal-name">Aves</span></div>
+      <div class="animal-card"><span class="animal-emoji">🦎</span><span class="animal-name">Reptiles</span></div>
+      <div class="animal-card"><span class="animal-emoji">🐹</span><span class="animal-name">Roedores</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="equipo">
+  <div class="section-label">Nuestros especialistas</div>
+  <h2 class="section-title">El equipo <em>VetVida</em></h2>
+  <div class="team-grid">
+    <div class="vet-card">
+      <div class="vet-avatar">👩‍⚕️</div>
+      <div class="vet-info">
+        <div class="vet-name">Dra. Laura Montoya</div>
+        <div class="vet-specialty">Medicina Interna</div>
+        <div class="vet-bio">Médica veterinaria con 10 años de experiencia. Especialista en diagnóstico y medicina interna de pequeños animales.</div>
+      </div>
+    </div>
+    <div class="vet-card">
+      <div class="vet-avatar">👨‍⚕️</div>
+      <div class="vet-info">
+        <div class="vet-name">Dr. Carlos Herrera</div>
+        <div class="vet-specialty">Cirugía Veterinaria</div>
+        <div class="vet-bio">Cirujano veterinario certificado. Especializado en cirugías ortopédicas y de tejidos blandos con más de 800 procedimientos.</div>
+      </div>
+    </div>
+    <div class="vet-card">
+      <div class="vet-avatar">👩‍⚕️</div>
+      <div class="vet-info">
+        <div class="vet-name">Dra. Ana Rivas</div>
+        <div class="vet-specialty">Dermatología & Exóticos</div>
+        <div class="vet-bio">Experta en dermatología veterinaria y animales exóticos. Atiende reptiles, aves y animales poco comunes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="contacto">
+  <div>
+    <h2>¿Tu mascota necesita<br><em>atención hoy?</em></h2>
+    <p>Estamos en la Cra. 46 #84-12, Barranquilla · Lunes a sábado 8am–8pm · Urgencias 24h</p>
+  </div>
+  <div class="cta-buttons">
+    <a href="https://wa.me/573001234567" class="btn-white">📅 Pedir cita por WhatsApp</a>
+    <a href="tel:+573001234567" class="btn-emergency">🚨 Urgencias — Llamar ahora</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo-text">🐾 VetVida</span>
+      <p>Cuidamos a tu mascota con el amor y la tecnología que merece. Barranquilla, Colombia.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Horarios</h4>
+      <p>Lun–Vie: 8am–8pm<br>Sábado: 8am–6pm<br>Domingo: 10am–4pm<br>Urgencias: 24h / 365d</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <p>+57 300 123 4567<br>vetvida@gmail.com<br>@vetvida.baq<br>Cra. 46 #84-12, Baq.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 VetVida Clínica Veterinaria. Todos los derechos reservados.</div>
+</footer>
+
+</body>
+</html>
